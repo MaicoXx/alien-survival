@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alien Survival: jogo de sobrevivência para Android</title>
+<meta name="description" content="Eles pousaram. Construa sua base, saia para buscar recursos e enfrente os aliens. Baixe o Alien Survival para Android.">
+<meta name="theme-color" content="#0d0716">
+<meta property="og:title" content="Alien Survival">
+<meta property="og:description" content="Eles pousaram. Construa, explore e sobreviva. Grátis para Android.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://maicoxx.github.io/alien-survival/img/cartaz.webp">
+<link rel="icon" href="./img/icone.png">
+<link rel="preload" href="./f/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <script type="module" crossorigin src="./assets/index-gF9x7UtE.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/dados-BgUPFC3f.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DyhdBxuh.css">
+</head>
+<body class="carregando">
+<canvas id="mundo" aria-hidden="true"></canvas>
+<div id="sombra" aria-hidden="true"></div>
+<div id="veu" aria-hidden="true"></div>
+<div id="espera" role="status"><img src="./img/logo.webp" alt="Alien Survival" width="1400" height="396"><i><b id="barra"></b></i><span id="esperaTxt">Carregando a floresta</span></div>
+
+<header id="topo">
+  <a href="#inicio" class="marca"><img src="./img/logo.webp" alt="Alien Survival, início" width="1400" height="396"></a>
+  <nav aria-label="Partes do site"><a href="#aliens">Aliens</a><a href="#base">Sua base</a><a href="#mapa">Mapa</a><a href="#video">Vídeo</a></nav>
+  <button id="som" type="button" aria-pressed="false">Ligar música</button>
+  <a class="bt mini" href="#baixar">Baixar</a>
+</header>
+
+<main>
+  <section id="inicio" data-parada="inicio">
+    <div class="abre">
+      <h1><img src="./img/logo.webp" alt="Alien Survival" width="1400" height="396" fetchpriority="high"></h1>
+      <p>Eles pousaram. Construa sua base, saia para buscar recursos e enfrente o que desceu do céu.</p>
+      <a class="bt" data-apk href="https://github.com/MaicoXx/alien-survival/releases/latest/download/AlienSurvival.apk">Baixar para Android</a>
+      <small data-versao>Grátis para Android</small>
+    </div>
+  </section>
+
+  <section id="aliens" data-parada="aliens" class="longa">
+    <div class="fixo">
+      <div class="gira" data-gira="aliens" aria-hidden="true"></div>
+      <div class="lado">
+        <h2>Conheça quem quer você morto</h2>
+        <div class="nomes" id="listaAliens" role="group" aria-label="Escolha um alien"></div>
+        <div class="ficha" id="fichaAlien" aria-live="polite"></div>
+        <div class="acoes" id="acoesAlien" role="group" aria-label="Ver o alien em ação"></div>
+        <p class="dica">Arraste o alien para girar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="base" data-parada="base" class="longa">
+    <div class="fixo">
+      <div class="gira" data-gira="base" aria-hidden="true"></div>
+      <div class="lado dir">
+        <h2>Da madeira à liga alien</h2>
+        <p>Sua casa começa com troncos amarrados e termina com o metal que você tirou deles. São dez níveis, e cada um aguenta mais ataques.</p>
+        <div class="nivel" aria-live="polite"><strong id="nivelNome"></strong><span id="nivelInfo"></span></div>
+        <input id="nivel" type="range" min="0" max="9" step="1" value="0" aria-label="Nível da construção">
+        <div class="pontas" aria-hidden="true"><span>Madeira</span><span>Liga alien</span></div>
+        <p class="dica">Arraste a casa para girar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="mapa" data-parada="mapa" class="longa">
+    <div class="fixo">
+      <div id="pinos"></div>
+      <div class="lado baixo">
+        <h2>Um vale inteiro para vasculhar</h2>
+        <div id="lugar" aria-live="polite"></div>
+        <div class="passa"><button type="button" id="antes" aria-label="Lugar anterior">Anterior</button><button type="button" id="depois" aria-label="Próximo lugar">Próximo</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="video" class="cheia">
+    <div class="miolo">
+      <h2>Como tudo começou</h2>
+      <button id="toca" type="button" aria-label="Assistir ao vídeo de abertura, 3 minutos"><img src="./img/cartaz.webp" alt="A nave-mãe abre um feixe verde sobre a cidade, diante dos tanques do exército" loading="lazy" width="1600" height="670"><span>Assistir à abertura <em>3 min, com som</em></span></button>
+      <h2 class="menor">Direto do jogo</h2>
+    </div>
+    <div class="tira" id="tira" tabindex="0" aria-label="Imagens do jogo"></div>
+  </section>
+
+  <section id="baixar" data-parada="fim">
+    <div class="caixa">
+      <h2>Entre na floresta</h2>
+      <a class="bt grande" data-apk href="https://github.com/MaicoXx/alien-survival/releases/latest/download/AlienSurvival.apk">Baixar para Android</a>
+      <p class="versao" data-versao>Grátis para Android</p>
+      <ol>
+        <li>Toque em baixar. O arquivo é grande, prefira usar o Wi-Fi.</li>
+        <li>Abra o arquivo AlienSurvival.apk quando terminar.</li>
+        <li>Se o Android pedir, permita a instalação por esse navegador.</li>
+      </ol>
+      <p class="dica">Precisa de um celular Android de 64 bits. Para atualizar, baixe de novo e instale por cima: o seu progresso continua.</p>
+    </div>
+    <footer>
+      <details><summary>Créditos</summary>
+        <p>Aliens, nave-mãe e peças de construção foram feitos para o Alien Survival. O jogo foi criado com a Godot Engine e este site com three.js (licenças MIT).</p>
+        <p>Música do site e do menu: “Astrophobia”, de Tsorthan Grove (CC0). Música do vídeo: “Cinematic Trailer Music”, de Gregor Quendel (<a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="noopener">CC BY 4.0</a>), editada para o vídeo. Texturas: Poly Haven (CC0). Letras: Barlow e Rajdhani (SIL OFL).</p>
+        <div id="creditos"></div>
+      </details>
+    </footer>
+  </section>
+</main>
+</body>
+</html>
