@@ -4,44 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Alien Survival: jogo de sobrevivência para Android</title>
-<meta name="description" content="Eles pousaram. Construa sua base, saia para buscar recursos e enfrente os aliens. Baixe o Alien Survival para Android.">
-<meta name="theme-color" content="#0d0716">
+<meta name="description" content="Eles pousaram. Construa sua base, saia para buscar recursos e enfrente o que desceu do céu. Baixe o Alien Survival grátis para Android.">
+<meta name="theme-color" content="#0b0612">
 <meta property="og:title" content="Alien Survival">
 <meta property="og:description" content="Eles pousaram. Construa, explore e sobreviva. Grátis para Android.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://maicoxx.github.io/alien-survival/img/cartaz.webp">
+<meta property="og:image" content="https://maicoxx.github.io/alien-survival/img/arte_nave_mae.webp">
 <link rel="icon" href="./img/icone.png">
 <link rel="preload" href="./f/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <script type="module" crossorigin src="./assets/index-WAHXdApn.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/dados-D0FcIDb4.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-D_57j4QM.css">
+  <script type="module" crossorigin src="./assets/index-bH14d7tB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DkjIB40s.css">
 </head>
-<body class="carregando">
+<body>
 <canvas id="mundo" aria-hidden="true"></canvas>
 <div id="sombra" aria-hidden="true"></div>
 <div id="veu" aria-hidden="true"></div>
-<div id="espera" role="status"><img src="./img/logo.webp" alt="Alien Survival" width="1400" height="396"><i><b id="barra"></b></i><span id="esperaTxt">Carregando a floresta</span></div>
 
 <header id="topo">
   <a href="#inicio" class="marca"><img src="./img/logo.webp" alt="Alien Survival, início" width="1400" height="396"></a>
-  <nav aria-label="Partes do site"><a href="#base">Sua base</a><a href="#mapa">Mapa</a><a href="#video">Vídeo</a></nav>
-  <button id="som" type="button" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.5" cy="16" r="2.6"/></svg><span>Ligar música</span></button>
+  <nav aria-label="Partes do site"><a href="#jogo">O jogo</a><a href="#base">Construção</a><a href="#mapa">Mapa</a><a href="#midia">Imagens</a><a href="#ajuda">Ajuda</a></nav>
+  <button id="som" type="button" aria-pressed="false" aria-label="Música do jogo" title="Música do jogo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.5" cy="16" r="2.6"/><path class="corte" d="M3 3l18 18"/></svg></button>
   <a class="bt mini" href="#baixar">Baixar</a>
 </header>
 
 <main>
-  <section id="inicio" data-parada="inicio">
+  <section id="inicio">
+    <div class="capa"><picture><source media="(max-aspect-ratio:19/20)" srcset="./img/arte_nave_mae_cel.webp"><img src="./img/arte_nave_mae.webp" alt="A nave-mãe alienígena pousada na floresta, com um feixe verde subindo do topo" width="1860" height="845"></picture><canvas id="capa" aria-hidden="true"></canvas></div>
     <div class="abre">
       <h1><img src="./img/logo.webp" alt="Alien Survival" width="1400" height="396" fetchpriority="high"></h1>
       <p>Eles pousaram. Construa sua base, saia para buscar recursos e enfrente o que desceu do céu.</p>
-      <a class="bt" data-apk href="https://github.com/MaicoXx/alien-survival/releases/latest/download/AlienSurvival.apk">Baixar para Android</a>
-      <small data-versao>Grátis para Android</small>
+      <div class="botoes"><a class="bt" data-apk href="https://github.com/MaicoXx/alien-survival/releases/latest/download/AlienSurvival.apk">Baixar grátis</a><button class="bt vaza" type="button" data-video><svg width="18" height="20" viewBox="0 0 18 20" fill="currentColor" aria-hidden="true"><path d="M1 1.6v16.8L17 10z"/></svg>Ver a abertura</button></div>
+      <small data-versao>Para Android</small>
     </div>
   </section>
+
+  <section id="video" class="cheia">
+    <div class="miolo dupla"><h2>Primeiro veio a luz. Depois, a fome.</h2><p>A abertura do jogo conta como tudo começou.</p></div>
+    <button id="toca" type="button" data-video aria-label="Assistir à abertura do jogo, 3 minutos"><img src="./img/cartaz.webp" alt="A nave-mãe abre um feixe verde sobre a cidade, diante dos tanques do exército" loading="lazy" width="1600" height="670"><span><svg width="18" height="20" viewBox="0 0 18 20" fill="currentColor" aria-hidden="true"><path d="M1 1.6v16.8L17 10z"/></svg></span><em>Assistir à abertura, 3 min</em></button>
+  </section>
+
+  <div id="jogo">
+  <section class="parte " id="explorar">
+    <picture><source media="(max-aspect-ratio:19/20)" srcset="./img/arte_comboio_cel.webp"><img src="./img/arte_comboio.webp" alt="" width="1860" height="845" loading=lazy></picture>
+    <div class="miolo">
+      <div class="texto"><h2>Saia e vasculhe</h2><p>Comboio militar, cápsula orbital, ponte do rio, destroços da estação. Cada lugar guarda alguma coisa, e alguma coisa guarda cada lugar.</p></div>
+      <figure class="fone"><img src="./img/comboio.webp" alt="Tela do jogo: o sobrevivente entre os caminhões do comboio militar" width="1280" height="576" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="parte inverte" id="fabricar">
+    <picture><source media="(max-aspect-ratio:19/20)" srcset="./img/arte_casa_cel.webp"><img src="./img/arte_casa.webp" alt="" width="1860" height="845" loading=lazy></picture>
+    <div class="miolo">
+      <div class="texto"><h2>Faça com o que achar</h2><p>Madeira, pedra e metal viram ferramentas, armas, roupas e bancadas. O que você junta de dia decide como você passa a noite.</p></div>
+      <figure class="fone"><img src="./img/fabricacao.webp" alt="Tela do jogo: a oficina, com o machado de pedra pronto para fabricar" width="1280" height="576" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="parte " id="lutar">
+    <picture><source media="(max-aspect-ratio:19/20)" srcset="./img/arte_iss_cel.webp"><img src="./img/arte_iss.webp" alt="" width="1860" height="845" loading=lazy></picture>
+    <div class="miolo">
+      <div class="texto"><h2>Enfrente o que sobrou</h2><p>Dentro da estação que caiu, o Comandante Varga ainda anda. Aprenda os golpes dele, ache a brecha e revide.</p></div>
+      <figure class="fone"><img src="./img/iss.webp" alt="Tela do jogo: a luta contra o Comandante Varga nos destroços da estação" width="1280" height="576" loading="lazy"></figure>
+    </div>
+  </section>
+  </div>
 
   <section id="base" data-parada="base" class="longa">
     <div class="fixo">
       <div class="gira" data-gira="base" aria-hidden="true"></div>
+      <p class="espera" role="status">Carregando o 3D</p>
       <div class="lado dir">
         <h2>Da madeira à liga alien</h2>
         <p>Sua casa começa com troncos amarrados e termina com o metal que você tirou deles. São dez níveis, e cada um aguenta mais ataques.</p>
@@ -64,35 +95,54 @@
     </div>
   </section>
 
-  <section id="video" class="cheia">
-    <div class="miolo">
-      <h2>Como tudo começou</h2>
-      <button id="toca" type="button" aria-label="Assistir ao vídeo de abertura, 3 minutos"><img src="./img/cartaz.webp" alt="A nave-mãe abre um feixe verde sobre a cidade, diante dos tanques do exército" loading="lazy" width="1600" height="670"><span>Assistir à abertura <em>3 min, com som</em></span></button>
-      <h2 class="menor">Direto do jogo</h2>
-    </div>
-    <div class="tira" id="tira" tabindex="0" aria-label="Imagens do jogo"></div>
+  <section id="midia" class="cheia">
+    <div class="miolo"><h2>Imagens</h2></div>
+    <div class="mural" id="mural"></div>
   </section>
 
-  <section id="baixar" data-parada="fim">
-    <div class="caixa">
+  <section id="baixar">
+    <picture><source media="(max-aspect-ratio:19/20)" srcset="./img/arte_floresta_densa_cel.webp"><img src="./img/arte_floresta_densa.webp" alt="" width="1860" height="845" loading=lazy></picture>
+    <div class="miolo">
       <h2>Entre na floresta</h2>
-      <a class="bt grande" data-apk href="https://github.com/MaicoXx/alien-survival/releases/latest/download/AlienSurvival.apk">Baixar para Android</a>
-      <p class="versao" data-versao>Grátis para Android</p>
-      <ol>
-        <li>Toque em baixar. O arquivo é grande, prefira usar o Wi-Fi.</li>
-        <li>Abra o arquivo AlienSurvival.apk quando terminar.</li>
-        <li>Se o Android pedir, permita a instalação por esse navegador.</li>
-      </ol>
-      <p class="dica">Precisa de um celular Android de 64 bits. Para atualizar, baixe de novo e instale por cima: o seu progresso continua.</p>
+      <a class="bt grande" data-apk href="https://github.com/MaicoXx/alien-survival/releases/latest/download/AlienSurvival.apk">Baixar grátis</a>
+      <p class="versao" data-versao>Para Android</p>
     </div>
-    <footer>
-      <details><summary>Créditos</summary>
+  </section>
+
+  <section id="ajuda" class="cheia">
+    <div class="miolo colunas">
+      <div>
+        <h2>Como instalar</h2>
+        <ol>
+          <li><strong>Baixe o jogo</strong>O arquivo é grande, prefira usar o Wi‑Fi.</li>
+          <li><strong>Abra o arquivo</strong>Toque em AlienSurvival.apk quando terminar.</li>
+          <li><strong>Permita a instalação</strong>Se o Android pedir, libere a instalação por esse navegador.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>Perguntas</h2>
+        <details><summary>Roda no meu celular?</summary><p>Precisa de um celular Android de 64 bits e espaço livre para o arquivo do jogo.</p></details>
+        <details><summary>Como eu atualizo?</summary><p>Baixe de novo aqui e instale por cima. O seu progresso continua.</p></details>
+        <details><summary>Tem para iPhone ou computador?</summary><p>Aqui no site, só para Android.</p></details>
+        <details><summary>Por que o Android mostra um aviso?</summary><p>O aviso aparece em todo aplicativo instalado por fora da loja do Google.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="miolo">
+    <img src="./img/logo.webp" alt="Alien Survival" width="1400" height="396" loading="lazy">
+    <nav aria-label="Rodapé"><a href="#jogo">O jogo</a><a href="#base">Construção</a><a href="#mapa">Mapa</a><a href="#midia">Imagens</a><a href="#ajuda">Ajuda</a></nav>
+    <details><summary>Créditos</summary>
         <p>Aliens, nave-mãe e peças de construção foram feitos para o Alien Survival. O jogo foi criado com a Godot Engine e este site com three.js (licenças MIT).</p>
         <p>Música do site e do menu: “Astrophobia”, de Tsorthan Grove (CC0). Música do vídeo: “Cinematic Trailer Music”, de Gregor Quendel (<a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="noopener">CC BY 4.0</a>), editada para o vídeo. Texturas: Poly Haven (CC0). Letras: Barlow e Rajdhani (SIL OFL).</p>
         <div id="creditos"></div>
       </details>
-    </footer>
-  </section>
-</main>
+  </div>
+</footer>
+
+<dialog id="cinema" aria-label="Abertura do jogo"><button type="button" class="fecha" aria-label="Fechar">Fechar</button></dialog>
+<dialog id="lupa" aria-label="Imagem ampliada"><button type="button" class="fecha" aria-label="Fechar">Fechar</button><figure><img alt=""><figcaption></figcaption></figure><div class="passa"><button type="button" data-p="-1">Anterior</button><button type="button" data-p="1">Próxima</button></div></dialog>
 </body>
 </html>
