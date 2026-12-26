@@ -1,1 +1,0 @@
-export{B as DefaultLoadingManager}from"./three.module-DhmbG5fR.js";
