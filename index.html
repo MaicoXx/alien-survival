@@ -12,8 +12,8 @@
 <meta property="og:image" content="https://maicoxx.github.io/alien-survival/img/arte_nave_mae.webp">
 <link rel="icon" href="./img/icone.png">
 <link rel="preload" href="./f/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <script type="module" crossorigin src="./assets/index-bH14d7tB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DkjIB40s.css">
+  <script type="module" crossorigin src="./assets/index-Ckr_YD63.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DVQEg_kc.css">
 </head>
 <body>
 <canvas id="mundo" aria-hidden="true"></canvas>
@@ -33,14 +33,24 @@
     <div class="abre">
       <h1><img src="./img/logo.webp" alt="Alien Survival" width="1400" height="396" fetchpriority="high"></h1>
       <p>Eles pousaram. Construa sua base, saia para buscar recursos e enfrente o que desceu do céu.</p>
-      <div class="botoes"><a class="bt" data-apk href="https://github.com/MaicoXx/alien-survival/releases/latest/download/AlienSurvival.apk">Baixar grátis</a><button class="bt vaza" type="button" data-video><svg width="18" height="20" viewBox="0 0 18 20" fill="currentColor" aria-hidden="true"><path d="M1 1.6v16.8L17 10z"/></svg>Ver a abertura</button></div>
+      <div class="botoes"><a class="bt" data-apk href="https://github.com/MaicoXx/alien-survival/releases/latest/download/AlienSurvival.apk">Baixar grátis</a><a class="bt vaza" data-pc hidden href="https://github.com/MaicoXx/alien-survival/releases/download/pc/AlienSurvival_PC.zip">Baixar para PC</a></div>
       <small data-versao>Para Android</small>
     </div>
   </section>
 
   <section id="video" class="cheia">
     <div class="miolo dupla"><h2>Primeiro veio a luz. Depois, a fome.</h2><p>A abertura do jogo conta como tudo começou.</p></div>
-    <button id="toca" type="button" data-video aria-label="Assistir à abertura do jogo, 3 minutos"><img src="./img/cartaz.webp" alt="A nave-mãe abre um feixe verde sobre a cidade, diante dos tanques do exército" loading="lazy" width="1600" height="670"><span><svg width="18" height="20" viewBox="0 0 18 20" fill="currentColor" aria-hidden="true"><path d="M1 1.6v16.8L17 10z"/></svg></span><em>Assistir à abertura, 3 min</em></button>
+    <div id="tela">
+      <video preload="none" playsinline tabindex="-1"></video>
+      <button id="toca" type="button" aria-label="Assistir à abertura do jogo, 3 minutos"><img src="./img/cartaz.webp" alt="A nave-mãe abre um feixe verde sobre a cidade, diante dos tanques do exército" loading="lazy" width="1600" height="670"><span><svg width="18" height="20" viewBox="0 0 18 20" fill="currentColor" aria-hidden="true"><path d="M1 1.6v16.8L17 10z"/></svg></span><em>Assistir à abertura, 3 min</em></button>
+      <div id="barra" hidden>
+        <button type="button" id="vPausa" aria-label="Pausar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="q-pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="q-toca" d="M6 3.4v17.2L20 12z"/></svg></button>
+        <input id="vTempo" type="range" min="0" max="180" step="0.1" value="0" aria-label="Posição do vídeo">
+        <time id="vHora">0:00 / 3:00</time>
+        <button type="button" id="vSom" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9v6h4l5 4.5v-15L7 9z" fill="currentColor" stroke="none"/><path class="q-som" d="M15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13"/><path class="q-mudo" d="m16 9 6 6m0-6-6 6"/></svg></button>
+        <button type="button" id="vCheia" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+      </div>
+    </div>
   </section>
 
   <div id="jogo">
@@ -104,7 +114,7 @@
     <picture><source media="(max-aspect-ratio:19/20)" srcset="./img/arte_floresta_densa_cel.webp"><img src="./img/arte_floresta_densa.webp" alt="" width="1860" height="845" loading=lazy></picture>
     <div class="miolo">
       <h2>Entre na floresta</h2>
-      <a class="bt grande" data-apk href="https://github.com/MaicoXx/alien-survival/releases/latest/download/AlienSurvival.apk">Baixar grátis</a>
+      <div class="baixas"><a class="bt grande" data-apk href="https://github.com/MaicoXx/alien-survival/releases/latest/download/AlienSurvival.apk">Baixar grátis</a><a class="bt grande vaza" data-pc hidden href="https://github.com/MaicoXx/alien-survival/releases/download/pc/AlienSurvival_PC.zip">Baixar para PC</a></div>
       <p class="versao" data-versao>Para Android</p>
     </div>
   </section>
@@ -118,12 +128,13 @@
           <li><strong>Abra o arquivo</strong>Toque em AlienSurvival.apk quando terminar.</li>
           <li><strong>Permita a instalação</strong>Se o Android pedir, libere a instalação por esse navegador.</li>
         </ol>
+        <div data-pc hidden><h3>No computador</h3><p>Baixe a versão de PC, abra o arquivo compactado, extraia a pasta e dê dois cliques em AlienSurvival. Funciona no Windows de 64 bits. Se o Windows mostrar um aviso azul, clique em Mais informações e em Executar assim mesmo: o aviso aparece em programas novos sem certificado pago.</p></div>
       </div>
       <div>
         <h2>Perguntas</h2>
         <details><summary>Roda no meu celular?</summary><p>Precisa de um celular Android de 64 bits e espaço livre para o arquivo do jogo.</p></details>
         <details><summary>Como eu atualizo?</summary><p>Baixe de novo aqui e instale por cima. O seu progresso continua.</p></details>
-        <details><summary>Tem para iPhone ou computador?</summary><p>Aqui no site, só para Android.</p></details>
+        <details><summary>Tem para iPhone ou computador?</summary><p data-sem-pc>Aqui no site, só para Android.</p><p data-pc hidden>Tem para computador com Windows. Para iPhone, ainda não.</p></details>
         <details><summary>Por que o Android mostra um aviso?</summary><p>O aviso aparece em todo aplicativo instalado por fora da loja do Google.</p></details>
       </div>
     </div>
@@ -142,7 +153,6 @@
   </div>
 </footer>
 
-<dialog id="cinema" aria-label="Abertura do jogo"><button type="button" class="fecha" aria-label="Fechar">Fechar</button></dialog>
 <dialog id="lupa" aria-label="Imagem ampliada"><button type="button" class="fecha" aria-label="Fechar">Fechar</button><figure><img alt=""><figcaption></figcaption></figure><div class="passa"><button type="button" data-p="-1">Anterior</button><button type="button" data-p="1">Próxima</button></div></dialog>
 </body>
 </html>
